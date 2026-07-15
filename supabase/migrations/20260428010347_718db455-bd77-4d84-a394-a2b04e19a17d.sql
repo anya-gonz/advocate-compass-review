@@ -1,0 +1,1 @@
+UPDATE public.leads SET review_link = 'https://www.g2.com/products/miro/reviews/miro-review-12627886' WHERE id = 'c1f29f33-3f03-421c-b1f3-9e3ab0467c81';

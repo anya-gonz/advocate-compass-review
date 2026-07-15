@@ -1,0 +1,1 @@
+ALTER TABLE public.leads ADD COLUMN review_is_private boolean NOT NULL DEFAULT false;

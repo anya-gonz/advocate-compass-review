@@ -1,0 +1,28 @@
+project_id = "lahsgspjopobvaggpfdu"
+
+[functions.sync-miro-leads]
+verify_jwt = false
+
+[functions.enrich-leads]
+verify_jwt = false
+
+[functions.import-review-links]
+verify_jwt = false
+
+[functions.enrich-from-csv]
+verify_jwt = false
+
+[functions.import-g2-leads]
+verify_jwt = false
+
+[functions.import-trustradius-reviews]
+verify_jwt = false
+
+[functions.import-g2-api-export]
+verify_jwt = false
+
+[functions.bulk-mark-references]
+verify_jwt = false
+
+[functions.mcp]
+verify_jwt = false

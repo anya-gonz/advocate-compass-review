@@ -1,0 +1,1 @@
+UPDATE leads SET seniority = 'Manager' WHERE id = '6df4e78a-9524-49bc-b250-532ce7df6ec5'

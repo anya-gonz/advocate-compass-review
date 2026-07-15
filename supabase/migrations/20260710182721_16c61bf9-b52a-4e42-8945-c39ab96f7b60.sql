@@ -1,0 +1,1 @@
+UPDATE public.leads SET functional_role = 'Project Coordinator', lead_name_position = 'Josette Cerfbeer, Project Coordinator' WHERE id = 'e79bab2c-275f-4d27-a243-3d9b78175220';

@@ -1,0 +1,2 @@
+DELETE FROM public.leads WHERE id = '102f97a2-0464-4d0b-8224-a870c096f4dc';
+UPDATE public.leads SET functional_role = 'Design', lead_name_position = 'Belisa Furquim — UX Designer' WHERE id = '7cd00e42-e5c6-44c8-96be-f13ce6a22c8a';

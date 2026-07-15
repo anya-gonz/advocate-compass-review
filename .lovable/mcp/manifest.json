@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "sdk_version": "0.20.0",
+  "path": "/functions/v1/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://lahsgspjopobvaggpfdu.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "advocacy-roi-mcp",
+      "version": "0.1.0",
+      "title": "Customer Advocacy ROI"
+    },
+    "tools": [
+      {
+        "name": "search_leads",
+        "title": "Search leads",
+        "description": "Search customer advocacy leads by keyword and optional filters (company, priority, source, geo, use case). Returns matching leads the signed-in user is allowed to see.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Keyword to match in company, quote, story angle, or role."
+            },
+            "company": {
+              "type": "string",
+              "description": "Filter by company name (partial match)."
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "Strong",
+                "Medium",
+                "Weak"
+              ],
+              "description": "Filter by lead priority."
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "sidekick",
+                "gong",
+                "both",
+                "trustradius",
+                "g2"
+              ],
+              "description": "Filter by lead source."
+            },
+            "geo": {
+              "type": "string",
+              "enum": [
+                "AMER",
+                "EMEA",
+                "APAC",
+                "LATAM",
+                "Unknown"
+              ],
+              "description": "Filter by geographic region."
+            },
+            "use_case": {
+              "type": "string",
+              "description": "Filter by primary use case (partial match)."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25,
+              "description": "Max rows to return."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_lead",
+        "title": "Get lead details",
+        "description": "Get the full detail record for a single lead by its id, including the verbatim quote, story angle, and source links.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "The lead id (UUID)."
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_leads_summary",
+        "title": "Get leads summary",
+        "description": "Return aggregate counts of the leads the signed-in user can see, broken down by priority, source, geo, and company size.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

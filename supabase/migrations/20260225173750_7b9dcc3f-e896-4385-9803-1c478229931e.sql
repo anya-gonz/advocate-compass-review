@@ -1,0 +1,1 @@
+UPDATE leads SET primary_use_case = 'AI Workflows' WHERE id IN ('7543da20-5558-4110-89aa-ac6265c0ecc5', '0bc93e5a-e393-4796-8dc8-bffebe110d75');

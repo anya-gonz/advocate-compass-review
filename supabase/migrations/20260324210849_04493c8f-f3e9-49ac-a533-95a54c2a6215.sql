@@ -1,0 +1,2 @@
+ALTER TABLE public.lead_nominations DROP CONSTRAINT lead_nominations_website_quote_status_check;
+ALTER TABLE public.lead_nominations ADD CONSTRAINT lead_nominations_website_quote_status_check CHECK (website_quote_status = ANY (ARRAY['approved'::text, 'on_website'::text, 'not_pursuing'::text]));

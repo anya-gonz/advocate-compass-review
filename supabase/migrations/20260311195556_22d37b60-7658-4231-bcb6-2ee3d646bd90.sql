@@ -1,0 +1,1 @@
+ALTER TABLE public.lead_nominations ADD COLUMN curated_quote text;

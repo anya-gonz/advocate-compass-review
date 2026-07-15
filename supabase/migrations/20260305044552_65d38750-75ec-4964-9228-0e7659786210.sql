@@ -1,0 +1,2 @@
+ALTER TABLE leads DROP CONSTRAINT leads_seniority_check;
+ALTER TABLE leads ADD CONSTRAINT leads_seniority_check CHECK (seniority = ANY (ARRAY['Junior','Mid-level','Senior','Senior/Decision-Adjacent','Individual Contributor','Not specified','Lead','Director','VP','C-Level','Manager']));

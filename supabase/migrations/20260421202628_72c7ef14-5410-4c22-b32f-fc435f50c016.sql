@@ -1,0 +1,2 @@
+UPDATE public.leads SET primary_use_case = 'Prototyping & Wireframing' WHERE primary_use_case = 'Prototyping';
+UPDATE public.leads SET primary_use_case = NULL WHERE primary_use_case = 'Information Technology and Services';

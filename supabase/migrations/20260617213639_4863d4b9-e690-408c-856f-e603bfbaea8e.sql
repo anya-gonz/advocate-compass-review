@@ -1,0 +1,1 @@
+UPDATE public.leads SET company_size = 'Enterprise' WHERE company ILIKE 'Yunus Textile';
